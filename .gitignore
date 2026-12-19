@@ -1,0 +1,20 @@
+# Original Rune game files: never committed (copyright of the game owner).
+# A community item that really needs one of these extensions: add it with `git add -f`, after checking it's the author's own file.
+*.u
+*.utx
+*.uax
+*.umx
+*.int
+System/
+Textures/
+Sounds/
+Music/
+Maps/
+Meshes/
+# extracted assets
+*.psk
+*.psa
+# OS / editor junk
+Thumbs.db
+desktop.ini
+.DS_Store
