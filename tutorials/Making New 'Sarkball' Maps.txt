@@ -1,0 +1,86 @@
+
+BUILING A SARKBALL MAP
+~~~~~~~~~~~~~~~~~~~~~~
+
+It is very simple to make a map for SarkBall. You just need to make the map and add in the
+special actors. That’s it. 
+
+The goals are special actors that can use any skeletal object as its shape. They are listed
+in the editor. There are two selections there: red team and green team. Under its default
+properties, look under skeleton. There you see a variable called skeletal; go and pick what
+ever you choose to use as a goal. The default goal is a gong, but you can choose any other
+object in the game. 
+
+The Sarkballstart is a special actor that is listed under classes>actor>navigationpoint.
+This is where the ball will spawn from. Just add it in where you want the ball to come in
+to play and your done. There are a lot of features in this special actor. Below is a list
+and description what you can do with it. All features here will over ride the sarkball.ini
+file (that is where the server can customize a game). The reason for this is to allow the
+mapper to dictate a certain style of game play. 
+
+-alternateskeleton not used 
+-balanceminimumteam used to force a minimum amount of players/bots 
+-balancewithteambots true/false option, some maps are incompatible with bots 
+-forcegreenbotclass enhancement not used yet 
+-forcehumanstoteam makes players go on an active team (do not change) 
+-forceredbotclass enhancement not used yet 
+-sarkballtype you can choose between the various sarkballs (small dwarf, sark ragnars head,
+              keg, the word rune, and a goblin torch stand) 
+-startgreenbots the number of initial green bots to be started 
+-startredbots the number of initial red bots to be started 
+-usemapbotsettings this tells the game to over ride the sarkball.ini file to use the map
+                   settings instead 
+
+For players starts, just add player stars from classes>actor>navigationpoint. Select the
+team to use team 0 for red and team 2 for green. Make sure that there are addique starts in
+the map and that all starts are on the ground (bots will get stuck in the air if they are
+up high). There is a new special sarkball start for future enhancement for bot classes.
+This is not enabled yet. 
+
+Make sure under level info you make the game type "sarkball.sarkballgame" to ensure the
+game will launch correctly. All sarkball maps are named SB-mapname.run 
+
+That’s it. 
+
+Below are some quirks I have encountered in making maps 
+
+Under most circumstances, the bots will work in an open environment. If the bots have hard
+time moving around, you can utilize path node support. That is also found under
+classes>actor>navigationpoint. Only use them if the bots have a hard time moving around a
+complex map. All player starts are considered path nodes as well. If you need a bot to move
+through a door, you need to put a path node on each side of the door. The path nodes should
+be visible form one to the next. Use them sparingly and it will take a lot of trial and
+error to get it right. Please read the various tutorials out there on how to use path nodes
+for Unreal. In most cases, if the map is an open arena, you will not need path node support.
+If you use node support, you need to press F8 under the editor to get the rebuilder function
+(under the options menu). Select the lighting menu and then press the path define button.
+Then, in the 3d view of the screen, select the view "show path". Make sure that no paths
+have any gray lines. Make sure all paths are blue lined. Try not to have too many in a
+small area because the bots will get "lost" trying to figure their way through. Try not to
+use too much of an incline or multiple levels with bots; they will get stuck at the
+decline/edge and just run in place. 
+
+The game will start to act weird if you make a very complex map or use a lot of the
+experimental floor lofter. The bots and shield will not spawn either. In severe cases, the
+game will go into an endless loop and will crash your system. If this happens, you need to
+disable all bot support to enable the map to be played. Placing a teleport zone below where
+the players’ star will cause this to happen as well 
+
+If you use semi-solid brushes, when the ball comes in to contact with it, the ball may
+disappear. 
+
+Do not put a rotating disk below where the ball drops. The disk will fall to the lowest
+point and stop rotating. 
+
+Use only one sarkball start. The program will not run correctly if you try to use more than
+one ball. For multiple gongs, I do not think that they will pose a problem. 
+
+Try to keep the polygon count down around 100 max. Going above that may cause the game to
+get choppy on slower machines. Ideal is to keep it between 50 to 90 polygons on screen at
+time. 
+
+KNOWN BUGS AND ISSUES ABOUT THE GAME 
+
+Not all maps will support bots due to various reasons from generation problems to map
+complexity. 
+
